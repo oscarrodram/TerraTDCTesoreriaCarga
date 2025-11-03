@@ -1,0 +1,137 @@
+<mvc:View controllerName="ztdctesocarga.ztdctesocarga.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:uiTable="sap.ui.table"
+    xmlns:ui="sap.ui.unified">
+    <Page id="page" title="{i18n>title}">
+        <f:DynamicPage id="dynamicPageEstadoCuenta" showFooter="false" fitContent="false">
+            <f:header>
+                <f:DynamicPageHeader id="dynamicPageHeaderEstadoCuenta">
+                    <HBox id="hboxFiltrosEstadoCuenta" wrap="Wrap" alignItems="Start" justifyContent="Start">
+                        <VBox id="vboxFiltroNoTarjeta" width="220px" class="sapUiSmallMarginBegin" visible="{visibility>/filtroNoTarjeta}">
+                            <Label id="labelNoTarjeta" text="{i18n>filtroNoTarjeta}"/>
+                            <MultiInput id="multiInputNoTarjeta"
+                                showValueHelp="true"
+                                valueHelpRequest="onValueHelpRequest"
+                                showSuggestion="true"
+                                suggest="onSuggestFilters"
+                                tokens="{path: 'multiSelect>/multiInputNoTarjetar', templateShareable: false}"
+                                tokenUpdate="onTokenUpdate">
+                                <tokens>
+                                    <Token text="{multiSelect>}" key="{multiSelect>}" />
+                                </tokens>
+                            </MultiInput>
+                        </VBox>
+                        <VBox id="vboxFiltroUsuario" width="220px" class="sapUiSmallMarginBegin" visible="{visibility>/filtroUsuario}">
+                            <Label id="labelUsuario" text="{i18n>filtroUsuario}"/>
+                            <MultiInput id="multiInputUsuario"
+                                showValueHelp="true"
+                                valueHelpRequest="onValueHelpRequest"
+                                showSuggestion="true"
+                                suggest="onSuggestFilters"
+                                tokens="{path: 'multiSelect>/multiInputUsuario', templateShareable: false}"
+                                tokenUpdate="onTokenUpdate">
+                                <tokens>
+                                    <Token text="{multiSelect>}" key="{multiSelect>}" />
+                                </tokens>
+                            </MultiInput>
+                        </VBox>
+                        <VBox id="vboxFiltroEstatus" width="220px" class="sapUiSmallMarginBegin" visible="{visibility>/filtroEstatus}">
+                            <Label id="labelEstatus" text="{i18n>filtroEstatus}"/>
+                            <MultiInput id="multiInputEstatus"
+                                showValueHelp="true"
+                                valueHelpRequest="onValueHelpRequest"
+                                showSuggestion="true"
+                                suggest="onSuggestFilters"
+                                tokens="{path: 'multiSelect>/multiInputEstatus', templateShareable: false}"
+                                tokenUpdate="onTokenUpdate">
+                                <tokens>
+                                    <Token text="{multiSelect>}" key="{multiSelect>}" />
+                                </tokens>
+                            </MultiInput>
+                        </VBox>
+                        <VBox id="vboxFiltroFechaCarga" width="220px" class="sapUiSmallMarginBegin" visible="{visibility>/filtroFechaCarga}">
+                            <Label id="labelFechaCarga" text="{i18n>filtroFechaCarga}"/>
+                            <DateRangeSelection id="dateRangeFechaCarga" width="100%" delimiter=" - " />
+                        </VBox>
+                    </HBox>
+                    <Toolbar id="toolbarAccionesFiltrosEstadoCuenta" class="sapUiSmallMarginTop">
+                        <Button id="btnCargarEstadoCuenta" text="{i18n>btnCargaEstadoCuenta}" type="Success" icon="sap-icon://upload" press="onUploadExcel"/>
+                        <ToolbarSpacer/>
+                        <Button id="btnLimpiarFiltrosEstadoCuenta" text="Limpiar Filtros" type="Transparent" icon="sap-icon://clear-filter" press="onClearFilters"/>
+                        <Button id="btnBuscarEstadoCuenta" text="{i18n>btnBuscar}" type="Emphasized" press="onSearchEstadoCuenta"/>
+                        <Button id="btnAdaptarFiltrosEstadoCuenta" text="{i18n>btnChangeFilters}" type="Default" press="onAdaptarFiltros"/>
+                    </Toolbar>
+                </f:DynamicPageHeader>
+            </f:header>
+            <f:content>
+                <VBox>
+                    <HBox>
+                        <Text id="textTotalEstadoCuenta" text="{= ${i18n>footerTotalLabel} + ': $' + ${totals>/totalImporte} }" class="sapUiSmallMargin"/>
+                    </HBox>
+                    <uiTable:Table
+                        id="tablaEstadoCuenta"
+                        title="{= ${i18n>tableTitle} + ' (' + ${items>/items}.length + ')' }"
+                        rows="{items>/items}"
+                        selectionMode="None"
+                        columnHeaderVisible="true"
+                        width="auto"
+                        visibleRowCountMode="Auto">
+                        <uiTable:columns>
+                            <uiTable:Column id="colDocContableDeudor" width="12rem" filterProperty="DOC_CONT_DEUDOR">
+                                <Label id="labelColDocContableDeudor" text="{i18n>colDocContableDeudor}"/>
+                                <uiTable:template>
+                                    <Text id="txtColDocContableDeudor" text="{items>DOC_CONT_DEUDOR}" />
+                                </uiTable:template>
+                            </uiTable:Column>
+                            <uiTable:Column id="colNombre" width="12rem" filterProperty="NOMBRE">
+                                <Label id="labelColNombre" text="{i18n>colNombre}"/>
+                                <uiTable:template>
+                                    <Text id="txtColNombre" text="{items>NOMBRE}" />
+                                </uiTable:template>
+                            </uiTable:Column>
+                            <uiTable:Column id="colTarjeta" width="10rem" filterProperty="TARJETA">
+                                <Label id="labelColTarjeta" text="{i18n>colTarjeta}"/>
+                                <uiTable:template>
+                                    <Text id="txtColTarjeta" text="{items>TARJETA}" />
+                                </uiTable:template>
+                            </uiTable:Column>
+                            <uiTable:Column id="colFechaCargo" width="10rem" filterProperty="FECHA_CARGO">
+                                <Label id="labelColFechaCargo" text="{i18n>colFechaCargo}"/>
+                                <uiTable:template>
+                                    <Text id="txtColFechaCargo" text="{items>FECHA_CARGO}" />
+                                </uiTable:template>
+                            </uiTable:Column>
+                            <uiTable:Column id="colDescripcion" width="10rem" filterProperty="DESCRIPCION">
+                                <Label id="labelColDescripcion" text="{i18n>colDescripcion}"/>
+                                <uiTable:template>
+                                    <Text id="txtColDescripcion" text="{items>DESCRIPCION}" />
+                                </uiTable:template>
+                            </uiTable:Column>
+                            <uiTable:Column id="colImporte" width="10rem" filterProperty="IMPORTE">
+                                <Label id="labelColImporte" text="{i18n>colImporte}"/>
+                                <uiTable:template>
+                                    <Text id="txtColImporte" text="{path: 'items>IMPORTE', formatter: '.formatter.formatNumberWithCommas'}" />
+                                </uiTable:template>
+                            </uiTable:Column>
+                            <uiTable:Column id="colClasificacion" width="10rem" filterProperty="CLASIFICACION">
+                                <Label id="labelColClasificacion" text="{i18n>colClasificacion}"/>
+                                <uiTable:template>
+                                    <Text id="txtColClasificacion" text="{items>CLASIFICACION}" />
+                                </uiTable:template>
+                            </uiTable:Column>
+                            <uiTable:Column id="colEstatus" width="10rem" filterProperty="ESTATUS">
+                                <Label id="labelColEstatus" text="{i18n>colEstatus}"/>
+                                <uiTable:template>
+                                    <Text id="txtColEstatus" text="{items>ESTATUS}" />
+                                </uiTable:template>
+                            </uiTable:Column>
+                        </uiTable:columns>
+                    </uiTable:Table>
+                </VBox>
+            </f:content>
+        </f:DynamicPage>
+    </Page>
+</mvc:View>
